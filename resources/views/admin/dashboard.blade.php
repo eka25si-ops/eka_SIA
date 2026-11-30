@@ -24,10 +24,13 @@
             </div>
             <ul class="nav nav-pills flex-column mb-auto">
                 <li class="nav-item mb-1">
-                    <a href="#" class="nav-link text-white-50">Dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="nav-link text-white-50">Dashboard</a>
                 </li>
                 <li class="nav-item mb-1">
                     <a href="{{ route('pelanggan.index') }}" class="nav-link active">Pelanggan</a>
+                </li>
+                <li class="nav-item mb-1">
+                    <a href="{{ route('user.index') }}" class="nav-link text-white-50">User</a>
                 </li>
                 <li class="nav-item mt-3">
                     <a href="#" class="nav-link text-white-50">Documentation <span class="badge bg-warning text-dark ms-1">v1.4</span></a>
@@ -43,10 +46,31 @@
                     <form class="d-flex me-auto" style="max-width: 300px;">
                         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
                     </form>
-                    <div class="d-flex align-items-center">
-                        <span class="badge bg-danger rounded-circle p-2 me-2">🔔</span>
-                        <span class="fw-bold text-dark">Bonnie Green</span>
-                    </div>
+
+                    @if(Auth::check())
+                        <div class="dropdown">
+                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="badge bg-danger rounded-circle p-2 me-2">🔔</span>
+                                <span class="fw-bold text-dark">{{ Auth::user()->name }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end mt-2">
+                                <li><a class="dropdown-item" href="#">My Profile</a></li>
+                                <li><a class="dropdown-item" href="#">Settings</a></li>
+                                <li><a class="dropdown-item" href="#">Messages</a></li>
+                                <li><span class="dropdown-item-text text-muted">{{ session('last_login') }}</span></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form method="POST" action="{{ route('auth.logout') }}">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item text-danger">Logout</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    @else
+                        <a class="btn btn-dark" href="{{ route('login') }}">Login</a>
+                    @endif
                 </div>
             </nav>
 

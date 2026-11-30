@@ -11,15 +11,35 @@
                     </div>
                 </form>
             </div>
+
             <ul class="navbar-nav align-items-center">
-                <li class="nav-item dropdown ms-lg-3">
-                    <a class="nav-link dropdown-toggle pt-1 px-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        <div class="media d-flex align-items-center">
-                            <span class="badge bg-danger rounded-circle p-1 me-2">🔔</span>
-                            <span class="mb-0 font-small fw-bold text-gray-900">Bonnie Green</span>
+                @if(Auth::check())
+                    <li class="nav-item dropdown ms-lg-3">
+                        <a class="nav-link dropdown-toggle pt-1 px-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="media d-flex align-items-center">
+                                <span class="badge bg-danger rounded-circle p-1 me-2">🔔</span>
+                                <span class="mb-0 font-small fw-bold text-gray-900">{{ Auth::user()->name }}</span>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu dashboard-dropdown dropdown-menu-end mt-2 py-1">
+                            <a class="dropdown-item d-flex align-items-center" href="#">My Profile</a>
+                            <a class="dropdown-item d-flex align-items-center" href="#">Settings</a>
+                            <a class="dropdown-item d-flex align-items-center" href="#">Messages</a>
+                            <a class="dropdown-item d-flex align-items-center" href="#">{{ session('last_login') }}</a>
+
+                            <div role="separator" class="dropdown-divider my-1"></div>
+
+                            <form method="POST" action="{{ route('auth.logout') }}">
+                                @csrf
+                                <button type="submit" class="dropdown-item d-flex align-items-center">
+                                    Logout
+                                </button>
+                            </form>
                         </div>
-                    </a>
-                </li>
+                    </li>
+                @else
+                    <a class="btn btn-primary" href="{{ route('login') }}">Login</a>
+                @endif
             </ul>
         </div>
     </div>
