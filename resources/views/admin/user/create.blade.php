@@ -47,6 +47,16 @@
                 </div>
             </div>
 
+                        <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="role" class="form-label">Role</label>
+                    <select name="role" id="role" class="form-select @error('role') is-invalid @enderror" required>
+                        @foreach (['Super Admin', 'Pelanggan', 'Mitra'] as $r)
+                            <option value="{{ $r }}" {{ old('role', 'Pelanggan') == $r ? 'selected' : '' }}>{{ $r }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
             <div class="mt-3">
                 <button type="submit" class="btn btn-dark">Simpan</button>
                 <a href="{{ route('user.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>

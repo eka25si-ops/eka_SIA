@@ -27,6 +27,7 @@
                         <tr>
                             <th>NAME</th>
                             <th>EMAIL</th>
+                            <th>ROLE</th>
                             <th>PASSWORD</th>
                             <th class="text-center">ACTION</th>
                         </tr>
@@ -36,6 +37,7 @@
                         <tr>
                             <td class="fw-bold">{{ $item->name }}</td>
                             <td>{{ $item->email }}</td>
+                            <td>{{ $item->role }}</td>
                             <td class="text-truncate" style="max-width: 250px;">{{ $item->password }}</td>
                             <td class="text-center">
                                 <a href="{{ route('user.edit', $item->id) }}" class="btn btn-sm btn-primary">Edit</a>
@@ -48,7 +50,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="4" class="text-center py-4 text-muted">Belum ada data user.</td>
+                            <td colspan="5" class="text-center py-4 text-muted">Belum ada data user.</td>
                         </tr>
                         @endforelse
                     </tbody>
